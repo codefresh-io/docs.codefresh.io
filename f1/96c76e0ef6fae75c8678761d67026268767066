@@ -1,0 +1,27 @@
+.claude/skills/writing-release-notes/SKILL.md
+  h_e5037b46dfdc11 1-102
+_posts/2026-11-01-release-notes.md
+  h_e5037b46dfdc11 61,73
+  s_aa3d69afd97a89::t_21d4fe9a339f0d 58-60,62-72,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f196c76e0ef6fae75c8678761d67026268767066",
+  "prompts": {},
+  "humans": {
+    "h_e5037b46dfdc11": {
+      "author": "Zhenya Tikhonov <zhenya.tikhonov@octopus.com>"
+    }
+  },
+  "sessions": {
+    "s_aa3d69afd97a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e93c5379-4dd0-48ea-b97b-9850dc8d9b01",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zhenya Tikhonov <zhenya.tikhonov@octopus.com>"
+    }
+  }
+}
