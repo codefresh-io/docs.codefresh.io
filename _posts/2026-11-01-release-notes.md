@@ -3,10 +3,6 @@ title: "Release Notes: November 2026"
 description: "Release Notes for Classic Pipelines and GitOps"
 ---
 
-{{site.data.callout.callout_tip}}
-This article is updated throughout the month as new releases become available.
-{{site.data.callout.end}}
-
 ## Bug fixes
 
 ### Classic Pipelines
@@ -59,3 +55,20 @@ For details, see [Creating rules for pipelines by project tags]({{site.baseurl}}
 | Cloud | Available now | None |
 | Hybrid | Available now | None |
 | On-premises | Planned for Codefresh Platform 2.13 | Upgrade to Platform 2.13 when it is released. |
+
+#### Docker image cleanup removed images that recent builds had pulled
+
+After the upgrade to Docker Engine 29, the image cleanup on the DinD volume removed images that builds had pulled within the retention period, instead of keeping them. This mostly affected images that were pulled but not run as a step, such as `--cache-from` sources and images fetched with `docker pull`. The next build on the same volume pulled these images again. As a result, builds might have been slower. Each cleanup run logged `Error response from daemon: No such image: null:latest`. Builds did not fail, and images that ran as step containers were not affected.
+
+The cleanup now keeps every image that a build pulled, tagged, loaded, or pushed within the retention period.
+
+For details, see [Codefresh cache size and eviction policy]({{site.baseurl}}/docs/pipelines/pipeline-caching/#codefresh-cache-size-and-eviction-policy).
+
+##### Availability
+
+{: .table .table-bordered .table-hover}
+| Installation | Status | Action required |
+|---|---|---|
+| Cloud | Available now | None |
+| Hybrid | Classic Runtime [11.1.0](https://artifacthub.io/packages/helm/codefresh-runner/cf-runtime/11.1.0){:target="_blank"} | Upgrade to Runtime 11.1.0 or later. |
+| On-premises | Not applicable | None |
