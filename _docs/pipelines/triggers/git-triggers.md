@@ -432,6 +432,119 @@ Set the disk space you need for the build volume in the context of the selected 
 1. If required, change the resource size.
 1. Enable Set minimum disk space, and then change as required.
 
+## Manage Git triggers with the API or CLI
+
+Use the Codefresh API or the [Codefresh CLI](https://codefresh-io.github.io/cli/){:target="\_blank"} to add, turn off or on, and delete one Git trigger without replacing the whole pipeline.
+Each request sends and changes only that trigger, so it takes about the same time whether the pipeline has one trigger or hundreds.
+Use these requests when your automation manages many triggers, for example one trigger for each repository.
+
+>**NOTE**  
+This feature is currently in Beta.
+
+Before you begin:
+
+* Make sure you have permission to update the pipeline. All the requests on this page, and **Verify Trigger**, check this permission.
+* In API requests, URL-encode the pipeline name. For example, `Project/Pipeline` becomes `Project%2FPipeline`.
+
+### Add a Git trigger
+
+A trigger has the same fields as a trigger in the [pipeline specification]({{site.baseurl}}/docs/integrations/codefresh-api/#git-triggers). The `name`, `type`, `repo`, and `provider` fields are required, and the trigger name must be unique in the pipeline.
+
+`trigger.yaml`
+{% highlight yaml %}
+{% raw %}
+name: on-push
+type: git
+repo: my-org/my-repo
+provider: github
+context: my-github-integration
+events:
+  - push.heads
+branchRegex: /.*/gi
+branchRegexInput: regex
+{% endraw %}
+{% endhighlight %}
+
+`CLI`
+
+```shell
+codefresh create git-trigger Project/Pipeline -f trigger.yaml
+```
+
+`API`
+
+```shell
+curl \
+-X POST \
+-H "Authorization: ${CF_API_KEY}" \
+-H "Content-Type: application/json" \
+-d '{"name": "on-push", "type": "git", "repo": "my-org/my-repo", "provider": "github", "context": "my-github-integration", "events": ["push.heads"], "branchRegex": "/.*/gi", "branchRegexInput": "regex"}' \
+"https://g.codefresh.io/api/pipelines/Project%2FPipeline/triggers"
+```
+
+If no other trigger uses a webhook for this repository and Git integration, Codefresh creates the webhook. The response includes the new trigger with its `id`, and the webhook `endpoint` and `secret`.
+
+If Codefresh saves the trigger but can't create the webhook, the request returns `400` or `403`, and the trigger stays unverified. This happens, for example, when the Git integration can't manage webhooks of the repository. Fix the permissions and click **Verify Trigger** in the trigger settings, or [add the webhook manually](#manually-adding-trigger-information).
+
+### Turn a Git trigger off or on
+
+A turned-off trigger doesn't start builds. Its webhook stays in the repository, so you can turn the trigger on again later. You can refer to the trigger by its `id` or `name`.
+
+`CLI`
+
+```shell
+codefresh patch git-trigger Project/Pipeline on-push --disable
+codefresh patch git-trigger Project/Pipeline on-push --enable
+```
+
+`API`
+
+```shell
+curl \
+-X PATCH \
+-H "Authorization: ${CF_API_KEY}" \
+-H "Content-Type: application/json" \
+-d '{"disabled": true}' \
+"https://g.codefresh.io/api/pipelines/Project%2FPipeline/triggers/on-push"
+```
+
+The request body accepts only the `disabled` field. To change other trigger settings, use the Codefresh UI or update the whole pipeline.
+
+### Delete a Git trigger
+
+You can refer to the trigger by its `id` or `name`. Codefresh deletes the repository webhook when no other trigger uses it.
+
+`CLI`
+
+```shell
+codefresh delete git-trigger Project/Pipeline on-push
+```
+
+`API`
+
+```shell
+curl \
+-X DELETE \
+-H "Authorization: ${CF_API_KEY}" \
+"https://g.codefresh.io/api/pipelines/Project%2FPipeline/triggers/on-push"
+```
+
+### API responses
+
+{: .table .table-bordered .table-hover}
+| Status | Meaning |
+| ------ | ------- |
+| `201` (add), `200` (turn off or on, delete) | The request succeeded. The response holds the trigger. |
+| `400` | The request is not valid, or the trigger was saved but its webhook was not created. |
+| `403` | You don't have permission to update the pipeline, or the trigger was saved but the Git integration can't create the webhook. |
+| `404` | The pipeline or the trigger doesn't exist, or this feature is not available for your account yet. |
+| `409` | A trigger with this name already exists in the pipeline. |
+| `413` | The pipeline is too large to add another trigger. |
+
+### Using with codefresh replace
+
+`codefresh replace` replaces the whole pipeline, including all its triggers, and doesn't check whether the pipeline changed after you got it. If someone added, changed, or deleted a trigger in the meantime, the replace undoes that change. Get the latest pipeline right before you replace it, or manage the triggers of the pipeline only with the requests on this page.
+
 ## Manually adding trigger information
 
 When creating a Git trigger in codefresh, sometimes the Git Integration does not have the permissions to create a webhook on the designated repository. When this happens, you get the following error: `Failed to add Trigger`.
