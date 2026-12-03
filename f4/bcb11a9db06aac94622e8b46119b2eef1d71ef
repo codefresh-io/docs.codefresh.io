@@ -1,0 +1,22 @@
+_docs/pipelines/triggers/git-triggers.md
+  s_f9e2977d5b9b6d::t_575dea39b86cbd 542,544,546
+  s_f9e2977d5b9b6d::t_57b3a52183c201 435-541,543,545,547
+_docs/integrations/codefresh-api.md
+  s_f9e2977d5b9b6d::t_a169215a587bc1 540-541
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f4bcb11a9db06aac94622e8b46119b2eef1d71ef",
+  "prompts": {},
+  "sessions": {
+    "s_f9e2977d5b9b6d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71cacbe2-4beb-412b-8cd6-25a89e9bbc9e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "andrii-codefresh <andrii@codefresh.io>"
+    }
+  }
+}
