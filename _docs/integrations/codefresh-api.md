@@ -537,6 +537,8 @@ The possible values for the `events` array are the following (only those support
 
 The `variables` and `runtimeEnvironment` fields have exactly the same format as in the parent pipeline fields but values defined in the trigger will take higher priority.
 
+To add, turn off or on, or delete one Git trigger without replacing the whole pipeline, see [Manage Git triggers with the API or CLI]({{site.baseurl}}/docs/pipelines/triggers/git-triggers/#manage-git-triggers-with-the-api-or-cli).
+
 Full example:
 
 `Pipeline Spec`
