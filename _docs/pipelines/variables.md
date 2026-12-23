@@ -312,6 +312,9 @@ If the variable with the same name is defined for multiple entities, the overrid
 For example if a pipeline variable is defined both within a project, and as an execution parameter of a specific build, the final result will be the value of the variable defined as a build parameter. The project-level variable is ignored.  
 Similarly, if a variable is defined both in the pipeline and in the trigger that starts the build, the build uses the value from the trigger.
 
+In summary, the order of precedence from highest to lowest is:  
+**Step variables** > **Build variables** > **Trigger variables** > **Pipeline variables** > **Shared configuration variables** > **Project variables**
+
 Listed below are the different levels for user-defined variables in order of priority, from the highest to the lowest.
 
 1. **Steps**
