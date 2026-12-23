@@ -309,7 +309,8 @@ You can add empty variables to:
 Because you can add user-defined variables to different entities, you can have the same variables at different levels.  
 If the variable with the same name is defined for multiple entities, the override rules are based on the priority of the variable. Variables for entities with higher priority override those for entities with lower priority. 
 
-For example if a pipeline variable is defined both within a project, and as an execution parameter of a specific build, the final result will be the value of the variable defined as a build parameter. The project-level variable is ignored.
+For example if a pipeline variable is defined both within a project, and as an execution parameter of a specific build, the final result will be the value of the variable defined as a build parameter. The project-level variable is ignored.  
+Similarly, if a variable is defined both in the pipeline and in the trigger that starts the build, the build uses the value from the trigger.
 
 Listed below are the different levels for user-defined variables in order of priority, from the highest to the lowest.
 
@@ -322,6 +323,12 @@ Listed below are the different levels for user-defined variables in order of pri
     > Step-level variables with `export` take precedence over freestyle-step variables with `environment`.
 1. **Builds**
    * Within a specific build execution from the Codefresh UI or from the [CLI]({{site.baseurl}}/docs/integrations/codefresh-api/#example---triggering-pipelines).
+1. **Triggers**
+   * Variables defined in the trigger settings, such as in the [advanced settings of Git triggers]({{site.baseurl}}/docs/pipelines/triggers/git-triggers/#advanced-settings-for-git-triggers) or in the settings of [Cron triggers]({{site.baseurl}}/docs/pipelines/triggers/cron-triggers/).
+   * Variables from shared configurations imported into the trigger.
+
+    > **NOTE**  
+    > Trigger variables override pipeline variables with the same name. In the build's variables view, the overridden pipeline variable is shown as struck out.
 1. **Pipeline**
 1. [Shared-configurations]({{site.baseurl}}/docs/pipelines/configuration/shared-configuration/)
 1. **Projects**
