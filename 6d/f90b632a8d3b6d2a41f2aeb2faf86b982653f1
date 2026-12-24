@@ -1,0 +1,28 @@
+_docs/pipelines/variables.md
+  s_83fef637db80bb::t_ef03fd3dddc426 329-331,333
+  s_83fef637db80bb::t_277a6684b8de08 312,315-317
+  h_e5037b46dfdc11 314,318-328,332,334-335,337-342,344
+  s_83fef637db80bb::t_a4ea8eb6bad6b4 343
+  h_e5037b46dfdc11 313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6df90b632a8d3b6d2a41f2aeb2faf86b982653f1",
+  "prompts": {},
+  "humans": {
+    "h_e5037b46dfdc11": {
+      "author": "Zhenya Tikhonov <zhenya.tikhonov@octopus.com>"
+    }
+  },
+  "sessions": {
+    "s_83fef637db80bb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d7e66c8-9268-49e9-8e6b-4e2856917cfc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zhenya Tikhonov <zhenya.tikhonov@octopus.com>"
+    }
+  }
+}
