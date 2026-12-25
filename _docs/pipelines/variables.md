@@ -309,24 +309,40 @@ You can add empty variables to:
 Because you can add user-defined variables to different entities, you can have the same variables at different levels.  
 If the variable with the same name is defined for multiple entities, the override rules are based on the priority of the variable. Variables for entities with higher priority override those for entities with lower priority. 
 
-For example if a pipeline variable is defined both within a project, and as an execution parameter of a specific build, the final result will be the value of the variable defined as a build parameter. The project-level variable is ignored.
+For example, if a pipeline variable is defined both within a project, and as an execution parameter of a specific build, the final result will be the value of the variable defined as a build parameter. The project-level variable is ignored.
 
-Listed below are the different levels for user-defined variables in order of priority, from the highest to the lowest.
+{{site.data.callout.callout_info}}
+Order of precedence for variables, from highest to lowest:
 
-1. **Steps**
-   * `export` command  
-     Within the current step using [`export`](http://linuxcommand.org/lc3_man_pages/exporth.html){:target="\_blank"}, or in any **subsequent** step using [cf_export](#exporting-variables-with-cf_export) commands.
-   * [`freestyle`]({{site.baseurl}}/docs/pipelines/steps/freestyle/#examples) steps with `environment` field.
-  
-    > **NOTE**  
-    > Step-level variables with `export` take precedence over freestyle-step variables with `environment`.
-1. **Builds**
-   * Within a specific build execution from the Codefresh UI or from the [CLI]({{site.baseurl}}/docs/integrations/codefresh-api/#example---triggering-pipelines).
+1. Step (`export` command at runtime)
+1. Step (`environment` field in step definition)
+1. Build (defined at build start)
+1. Trigger
+1. Pipeline
+1. Shared configuration
+1. Project
+{{site.data.callout.end}}
+
+Listed below are the different levels for user-defined variables in order of priority, from the highest to the lowest:
+
+1. **Step**
+   1. `export` command  
+      Within the current step using [`export`](http://linuxcommand.org/lc3_man_pages/exporth.html){:target="\_blank"}, or in any **subsequent** step using [cf_export](#exporting-variables-with-cf_export) commands.
+   1. [`freestyle`]({{site.baseurl}}/docs/pipelines/steps/freestyle/#examples) steps with `environment` field.
+1. **Build**  
+   Within a specific build execution from the Codefresh UI or from the [CLI]({{site.baseurl}}/docs/integrations/codefresh-api/#example---triggering-pipelines).
+1. **Trigger**  
+   Variables defined in the trigger settings, such as in the [advanced settings of Git triggers]({{site.baseurl}}/docs/pipelines/triggers/git-triggers/#advanced-settings-for-git-triggers) or in the settings of [Cron triggers]({{site.baseurl}}/docs/pipelines/triggers/cron-triggers/), including variables from shared configurations imported into the trigger.
 1. **Pipeline**
-1. [Shared-configurations]({{site.baseurl}}/docs/pipelines/configuration/shared-configuration/)
-1. **Projects**
+1. **[Shared configuration]({{site.baseurl}}/docs/pipelines/configuration/shared-configuration/)**
+1. **Project**
 
-The variables are injected into pipelines from different sources and at different levels. To view the variables actually used by a specific build of the pipeline, see [Viewing variables in pipeline builds]({{site.baseurl}}/docs/pipelines/monitoring-pipelines/#viewing-variables-in-pipeline-builds).
+{{site.data.callout.callout_tip}}
+To view the variables actually used by a specific build of the pipeline, see [Viewing variables in pipeline builds]({{site.baseurl}}/docs/pipelines/monitoring-pipelines/#viewing-variables-in-pipeline-builds).
+
+A strikethrough in the build's variables view means that a variable with the same name at a higher-priority level overrides it.
+{{site.data.callout.end}}
+
 
 
 
